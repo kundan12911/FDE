@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE Courseware — Zero to Deployed</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a18; line-height: 1.6; }
+  .hero { background: #1a1a18; color: #f5f4f0; padding: 3rem 2rem 2.5rem; }
+  .hero h1 { font-size: 1.8rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .hero p { font-size: 0.95rem; color: #b4b2a9; max-width: 640px; }
+  .meta-strip { display: flex; gap: 2rem; margin-top: 1.5rem; }
+  .meta-item { font-size: 0.82rem; }
+  .meta-item span { color: #b4b2a9; display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .phase-block { margin-bottom: 2.5rem; }
+  .phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #d3d1c7; }
+  .phase-badge { background: #1a1a18; color: #f5f4f0; font-size: 0.72rem; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .phase-title { font-size: 1.1rem; font-weight: 500; }
+  .phase-weeks { font-size: 0.82rem; color: #888780; margin-left: auto; white-space: nowrap; }
+  .module { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+  .module-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 1rem; }
+  .module-num { font-size: 0.72rem; color: #888780; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .module-title { font-size: 1rem; font-weight: 500; margin-top: 2px; }
+  .module-desc { font-size: 0.88rem; color: #5f5e5a; line-height: 1.6; }
+  .time-badge { background: #f1efe8; color: #5f5e5a; font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .section-label { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: #888780; margin: 1rem 0 0.5rem; }
+  .video-list { list-style: none; }
+  .video-list li { padding: 0.45rem 0; border-bottom: 0.5px solid #f1efe8; display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; }
+  .video-list li:last-child { border-bottom: none; }
+  .play-icon { width: 20px; height: 20px; background: #e6f1fb; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .play-icon svg { width: 10px; height: 10px; fill: #185fa5; }
+  .video-list a { color: #185fa5; text-decoration: none; font-weight: 500; }
+  .video-list a:hover { text-decoration: underline; }
+  .video-sub { color: #888780; font-size: 0.8rem; margin-top: 1px; }
+  .build-box { background: #eaf3de; border-left: 3px solid #639922; border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin-top: 0.5rem; }
+  .build-box .build-label { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: #3b6d11; margin-bottom: 0.3rem; }
+  .build-box p { font-size: 0.88rem; color: #27500a; line-height: 1.5; }
+  .note-box { background: #faeeda; border-left: 3px solid #ba7517; border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin-top: 0.75rem; }
+  .note-box p { font-size: 0.85rem; color: #633806; }
+  .capstone-block { background: #1a1a18; color: #f5f4f0; border-radius: 12px; padding: 1.5rem; margin-top: 2.5rem; }
+  .capstone-block h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .capstone-block p { font-size: 0.88rem; color: #b4b2a9; line-height: 1.6; }
+  .capstone-items { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .capstone-item { background: #2c2c2a; border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.83rem; color: #d3d1c7; }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; }
+  .tool-tag { background: #f1efe8; color: #444441; font-size: 0.78rem; padding: 3px 10px; border-radius: 20px; border: 0.5px solid #d3d1c7; }
+  .divider { height: 1px; background: #d3d1c7; margin: 2rem 0; }
+  .timeline-bar { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+  .timeline-bar h3 { font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: #888780; margin-bottom: 1rem; }
+  .phases-row { display: flex; gap: 6px; }
+  .phase-pill { flex: 1; text-align: center; padding: 0.5rem 0.25rem; border-radius: 8px; font-size: 0.72rem; font-weight: 500; }
+  .p1 { background: #e6f1fb; color: #0c447c; }
+  .p2 { background: #eaf3de; color: #3b6d11; }
+  .p3 { background: #faeeda; color: #854f0b; }
+  .p4 { background: #fbeaf0; color: #993556; }
+  @media (max-width: 600px) {
+    .meta-strip { flex-wrap: wrap; gap: 1rem; }
+    .capstone-items { grid-template-columns: 1fr; }
+    .phases-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Zero to Forward Deployed AI Engineer</h1>
+  <p>A complete self-study roadmap for absolute beginners — built around the Futurense x IIT Roorkee FDE curriculum. Every module has a video to watch and something to build.</p>
+  <div class="meta-strip">
+    <div class="meta-item"><span>Duration</span>14–16 weeks</div>
+    <div class="meta-item"><span>Daily commitment</span>1–2 hours</div>
+    <div class="meta-item"><span>Starting level</span>Zero coding experience</div>
+    <div class="meta-item"><span>Goal</span>FDE-ready portfolio</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="timeline-bar">
+    <h3>Four-phase journey</h3>
+    <div class="phases-row">
+      <div class="phase-pill p1">Phase 1<br>Python + Setup<br>Weeks 1–3</div>
+      <div class="phase-pill p2">Phase 2<br>AI + LLM Foundations<br>Weeks 4–6</div>
+      <div class="phase-pill p3">Phase 3<br>RAG + Agents<br>Weeks 7–11</div>
+      <div class="phase-pill p4">Phase 4<br>FDE Thinking + Capstone<br>Weeks 12–16</div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 1</div>
+      <div class="phase-title">Python and your environment</div>
+      <div class="phase-weeks">Weeks 1–3</div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 0</div>
+          <div class="module-title">Setup: Python, VS Code, and your first program</div>
+          <div class="module-desc" style="margin-top:6px;">Before you write any AI code, you need a working environment. This takes one session and unlocks everything else.</div>
+        </div>
+        <div class="time-badge">Day 1 — 45 min</div>
+      </div>
+      <div class="section-label">Install</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a> — Download Python 3.12+. During install, tick "Add Python to PATH."
+            <div class="video-sub">Then open a terminal and type: python --version</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://code.visualstudio.com/" target="_blank">code.visualstudio.com</a> — Download VS Code. Install the Microsoft Python extension inside it.
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">First build</div>
+        <p>Create a file called hello.py. Type: print("I am going to become an FDE"). Run it. If it prints that line, your setup works. Paste the output in the mentor thread.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 1</div>
+          <div class="module-title">Python basics — variables, strings, loops, functions</div>
+          <div class="module-desc" style="margin-top:6px;">This is 70% of everything you'll ever write in AI apps. Don't rush it. Pause and type every example yourself.</div>
+        </div>
+        <div class="time-badge">Days 2–5 — ~5 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=kqtD5dpn9C8" target="_blank">Python for Beginners — Learn Python in 1 Hour</a> — Programming with Mosh
+            <div class="video-sub">Watch first. Covers variables, input, strings, loops, lists. Type every example as you go.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/playlist?list=PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU" target="_blank">Python Beginner Series</a> — Corey Schafer (YouTube)
+            <div class="video-sub">Watch: Lists, Dictionaries, Functions videos (each ~25 min). Best explanations on the internet for these three topics.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Knowledge base app</div>
+        <p>Create a dictionary with 5 AI topics as keys and one-line explanations as values. Write a function called search_topic() that takes a user's question and returns the matching explanation, or "I don't know that yet" if not found. This is a primitive RAG system — you will remember this moment.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 2</div>
+          <div class="module-title">Libraries, pip, and your first API call</div>
+          <div class="module-desc" style="margin-top:6px;">Python's real power is libraries. pip installs them in seconds. You'll call a real API — same pattern as calling OpenAI or Claude later.</div>
+        </div>
+        <div class="time-badge">Days 6–7 — 2 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=HGOBQPFzWKo" target="_blank">Python pip and installing packages explained</a> — Corey Schafer
+            <div class="video-sub">15 min. Learn how pip works, virtual environments, and why packages matter.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=qriL9Qe8pJc" target="_blank">Python requests library — working with REST APIs</a> — Corey Schafer
+            <div class="video-sub">20 min. This is the pattern you'll use to call every AI API.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — First live API call</div>
+        <p>Open terminal, run: pip install requests. Then write a Python script that fetches a random Chuck Norris joke from https://api.chucknorris.io/jokes/random and prints just the joke text. It's 8 lines. This exact pattern — send a request, parse the JSON response — is what calling the OpenAI API looks like.</p>
+      </div>
+    </div>
+
+  </div><!-- end phase 1 -->
+
+  <!-- PHASE 2 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 2</div>
+      <div class="phase-title">AI and LLM foundations</div>
+      <div class="phase-weeks">Weeks 4–6</div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 3</div>
+          <div class="module-title">What is AI, GenAI, and Agentic AI — for real</div>
+          <div class="module-desc" style="margin-top:6px;">Most people skip the conceptual foundation and regret it. You need to understand what's actually happening inside these systems before you build with them.</div>
+        </div>
+        <div class="time-badge">Week 4 — ~3 hours</div>
+      </div>
+      <div class="section-label">Watch — in this exact order</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank">But what is a neural network?</a> — 3Blue1Brown
+            <div class="video-sub">19 min. The clearest visual explanation of how AI learns. Watch it twice if needed.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Intro to Large Language Models</a> — Andrej Karpathy (ex-OpenAI/Tesla)
+            <div class="video-sub">1 hour. The best technical introduction to LLMs on the internet. He built GPT-4's training. Watch the whole thing.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank">Large Language Models explained briefly</a> — 3Blue1Brown
+            <div class="video-sub">10 min. Visual explainer of LLMs, embeddings, and transformers. Watch after Karpathy.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Your first LLM API call</div>
+        <p>Create an account at platform.openai.com (free tier works). Get your API key. Install the library: pip install openai. Write a Python script that sends a prompt — "Explain RAG in one sentence" — and prints the response. This is your "Hello World" moment for AI engineering. Ask the mentor thread if you get stuck on the API key setup.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 4</div>
+          <div class="module-title">Embeddings and transformers — the core of everything</div>
+          <div class="module-desc" style="margin-top:6px;">Embeddings are how computers understand meaning. Every RAG system runs on them. You don't need the math — you need the intuition.</div>
+        </div>
+        <div class="time-badge">Week 5 — 3 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=viZrOnJclY0" target="_blank">Word Embeddings and Word2Vec explained</a> — StatQuest with Josh Starmer
+            <div class="video-sub">~20 min. Josh makes this click without heavy math. This concept is the backbone of every RAG pipeline you'll build.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=eMlx5fFNoYc" target="_blank">Transformers explained visually</a> — 3Blue1Brown (Deep Learning Ch. 5)
+            <div class="video-sub">~25 min. How the transformer architecture — the T in ChatGPT — actually works. Stunning visuals.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Similarity engine</div>
+        <p>Use the OpenAI embeddings API. Convert 5 sentences into vectors. Then compute which two sentences are most similar using cosine similarity (search "cosine similarity Python numpy" — it's 3 lines). Print the result. This is exactly what a vector database does at scale — and you'll use this concept every day as an FDE.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 5</div>
+          <div class="module-title">Prompt engineering — the design discipline</div>
+          <div class="module-desc" style="margin-top:6px;">For an FDE, prompting is not about tricks. It is a structured design process: Role, Task, Context, Format, Constraints. Master the framework, not the hacks.</div>
+        </div>
+        <div class="time-badge">Week 6 — 3 hours</div>
+      </div>
+      <div class="section-label">Watch / Do</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank">ChatGPT Prompt Engineering for Developers</a> — Andrew Ng + Isa Fulford (OpenAI) via DeepLearning.AI
+            <div class="video-sub">Free. 1.5 hours. The single best structured content on prompt engineering. Run every notebook as you go.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=_ZvnD73m40o" target="_blank">Advanced prompt engineering techniques</a> — Sam Witteveen
+            <div class="video-sub">~30 min. Chain-of-thought, few-shot prompting, role framing. Real production patterns.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Client prompt design</div>
+        <p>Pick a real business problem (customer support for an e-commerce brand, or a legal document summariser). Design a system prompt using Role-Task-Context-Format. Test it with 10 different user inputs. Write a short doc: what worked, what broke, and why. This is what you do in an FDE client discovery session.</p>
+      </div>
+    </div>
+
+  </div><!-- end phase 2 -->
+
+  <!-- PHASE 3 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 3</div>
+      <div class="phase-title">RAG systems and Agentic AI</div>
+      <div class="phase-weeks">Weeks 7–11</div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 6A</div>
+          <div class="module-title">RAG fundamentals — embeddings, chunking, retrieval</div>
+          <div class="module-desc" style="margin-top:6px;">RAG is the most important skill for an FDE. If you can build a solid RAG pipeline, you are employable. This is the core of Phase 3 — give it time.</div>
+        </div>
+        <div class="time-badge">Weeks 7–8 — ~6 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=sVcwVQRHIc8" target="_blank">LangChain Crash Course for Beginners</a> — Patrick Loeber (Python Engineer)
+            <div class="video-sub">~1 hour. The best practical LangChain intro. Watch before building anything with it.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x" target="_blank">RAG from Scratch — full playlist</a> — LangChain official YouTube
+            <div class="video-sub">15-part playlist. Each video is 5–15 min. Covers indexing, retrieval, generation, chunking strategies. Work through it in order.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=mE7IDf2SmJg" target="_blank">What is a vector database?</a> — Pinecone official
+            <div class="video-sub">~10 min. Explains how ChromaDB, Pinecone, and Weaviate work. Watch before setting up your vector DB.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Your first RAG chatbot</div>
+        <p>Pick any PDF (a product manual, a research paper, your college notes — anything interesting to you). Build a chatbot that answers questions from it. Stack: LangChain + OpenAI + ChromaDB (free, local). By the end of Week 8 you should be able to ask a question and get an answer sourced from your document. Ask the mentor thread when you start this — we build it together step by step.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 6B</div>
+          <div class="module-title">RAG advanced — hallucination control and grounding</div>
+          <div class="module-desc" style="margin-top:6px;">Getting a RAG system to work is one thing. Getting it to not hallucinate, and knowing when it doesn't know — that's the FDE skill.</div>
+        </div>
+        <div class="time-badge">Week 9 — 3 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=T-D1OfcDW1M" target="_blank">RAG evaluation and hallucination control</a> — Weights and Biases YouTube
+            <div class="video-sub">~45 min. How to test your RAG system, measure retrieval accuracy, and detect when it's making things up.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.freecodecamp.org/news/mastering-rag-from-scratch/" target="_blank">RAG from Scratch — full written course</a> — freeCodeCamp (Lance Martin, LangChain engineer)
+            <div class="video-sub">A structured written course with code. Use as reference when your chatbot breaks.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Add evaluation to your RAG system</div>
+        <p>Take your chatbot from Module 6A. Ask it 10 questions, 5 that are in the document and 5 that are not. Measure: does it correctly say "I don't know" for the out-of-scope ones? Write a one-page evaluation report. This is a real client deliverable format.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 7</div>
+          <div class="module-title">LLMOps basics — cost, latency, cloud</div>
+          <div class="module-desc" style="margin-top:6px;">Every enterprise client asks: how much does this cost to run, and how fast is it? You need to be able to answer this. LLMOps is the operations layer of AI.</div>
+        </div>
+        <div class="time-badge">Week 10 — 2 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.deeplearning.ai/short-courses/llmops/" target="_blank">LLMOps — short course</a> — DeepLearning.AI (Google Cloud)
+            <div class="video-sub">Free. Covers model deployment, cost tradeoffs, latency optimization, and monitoring in production.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=1i4aw0jSApA" target="_blank">LangSmith for LLM evaluation and monitoring</a> — LangChain official
+            <div class="video-sub">~30 min. LangSmith is the tool listed in the FDE curriculum. Learn to trace and monitor your LLM calls.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Cost calculator</div>
+        <p>Add LangSmith tracking to your RAG chatbot. Run 20 queries and calculate: total tokens used, estimated cost, and average response time. Build a simple Python summary that outputs these numbers. This is what you'd show a client during a PoC review.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 8</div>
+          <div class="module-title">Agentic AI — autonomy, tools, and multi-agent systems</div>
+          <div class="module-desc" style="margin-top:6px;">Agents are LLMs that decide what to do next, use tools, and loop until a task is done. This is where the industry is going — and where FDE roles are growing fastest.</div>
+        </div>
+        <div class="time-badge">Week 11 — ~5 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=F8NKVhkZZWI" target="_blank">What are AI Agents?</a> — IBM Technology
+            <div class="video-sub">~10 min. Clean, conceptual. Watch this first to build your mental model before touching code.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=DWUdGhRrv2c" target="_blank">Build an AI Agent from scratch with LangChain</a> — Sam Witteveen
+            <div class="video-sub">~45 min. Step-by-step code. Build a ReAct agent with tools. This is your entry to agentic AI.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=XT3f2Hb1XXk" target="_blank">CrewAI tutorial — multi-agent systems</a> — AI Jason
+            <div class="video-sub">~30 min. CrewAI is listed in the FDE curriculum. Multi-agent patterns — where agents collaborate on complex tasks.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Research agent</div>
+        <p>Build an agent that: takes a topic from you, searches the web for current information (use Tavily API — free tier available), reads the top results, and returns a 3-paragraph summary with sources. This is a real agentic workflow. When it runs for the first time and you see it reasoning step by step, it will feel like magic.</p>
+      </div>
+    </div>
+
+  </div><!-- end phase 3 -->
+
+  <!-- PHASE 4 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 4</div>
+      <div class="phase-title">FDE thinking, strategy, and capstone</div>
+      <div class="phase-weeks">Weeks 12–16</div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 9</div>
+          <div class="module-title">AI limitations — bias, hallucinations, adversarial attacks</div>
+          <div class="module-desc" style="margin-top:6px;">An FDE who doesn't know where AI breaks is dangerous. You need to be the person in the room who asks the hard questions about what can go wrong.</div>
+        </div>
+        <div class="time-badge">Week 12 — 3 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=M7lc1UVf-VE" target="_blank">AI hallucinations explained</a> — IBM Technology
+            <div class="video-sub">~10 min. What hallucinations are, why they happen, and how to reduce them architecturally.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=l-BBPMwPXqo" target="_blank">Prompt injection and LLM security attacks</a> — Computerphile
+            <div class="video-sub">~20 min. How attackers manipulate LLM-powered apps. Essential for any enterprise deployment.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.deeplearning.ai/short-courses/red-teaming-llm-applications/" target="_blank">Red Teaming LLM Applications</a> — DeepLearning.AI (free)
+            <div class="video-sub">Learn to systematically break AI systems — the skill that makes you invaluable in enterprise deployments.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Red team your own chatbot</div>
+        <p>Take your RAG chatbot. Now try to break it deliberately. Attempt 5 prompt injection attacks. Try to get it to hallucinate. Document every vulnerability you find and how you'd fix it. This is a real deliverable called an AI Risk Assessment — and clients pay for it.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 10</div>
+          <div class="module-title">Systems thinking and AI strategy for enterprises</div>
+          <div class="module-desc" style="margin-top:6px;">This is what separates an FDE from a developer who just builds things. You need to map org-level problems, understand stakeholders, and connect AI to KPIs — not just code.</div>
+        </div>
+        <div class="time-badge">Week 13 — 3 hours</div>
+      </div>
+      <div class="section-label">Watch</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=uJTrHgBQFZ0" target="_blank">AI strategy for business — McKinsey framework</a> — Search "McKinsey AI strategy" on YouTube
+            <div class="video-sub">~20 min. How consultants frame AI adoption. FDEs operate at this level with clients.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.deeplearning.ai/short-courses/ai-for-everyone/" target="_blank">AI for Everyone</a> — Andrew Ng, DeepLearning.AI (free)
+            <div class="video-sub">Non-technical. Covers AI project scoping, stakeholder mapping, and org-level strategy. Read every FDE job description and this is what they're asking for.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — AI opportunity canvas</div>
+        <p>Pick a company — any industry you're interested in. Write a 1-page AI opportunity canvas covering: the business problem, current process, proposed AI solution, expected KPI impact, key risks, and deployment path (PoV → PoC → MVP). This is the document an FDE creates in week 1 with a client.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <div class="module-num">Module 11</div>
+          <div class="module-title">Ethical AI and governance frameworks</div>
+          <div class="module-desc" style="margin-top:6px;">Every serious enterprise client now asks about AI governance. You need to speak this language confidently — not because you'll design policy, but because you'll implement against it.</div>
+        </div>
+        <div class="time-badge">Week 14 — 2 hours</div>
+      </div>
+      <div class="section-label">Watch / Read</div>
+      <ul class="video-list">
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.deeplearning.ai/short-courses/responsible-ai-for-developers-fairness-safety/" target="_blank">Responsible AI — Fairness and Safety</a> — DeepLearning.AI + Google (free)
+            <div class="video-sub">Covers bias detection, safety policies, and governance frameworks. Practical and code-based.</div>
+          </div>
+        </li>
+        <li>
+          <div class="play-icon"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+          <div>
+            <a href="https://www.youtube.com/watch?v=GfbJiqCXK5A" target="_blank">AI bias explained — real examples</a> — IBM Technology
+            <div class="video-sub">~12 min. Concrete cases of how bias enters AI systems and how enterprises test for it.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="build-box">
+        <div class="build-label">Build — Governance document</div>
+        <p>Write a 1-page AI governance checklist for your RAG chatbot. Cover: data privacy, hallucination risk, bias testing approach, and escalation path when the model is wrong. Model it on real enterprise AI governance frameworks.</p>
+      </div>
+    </div>
+
+  </div><!-- end phase 4 -->
+
+  <!-- CAPSTONE -->
+  <div class="capstone-block">
+    <h3>Capstone project — Weeks 15–16</h3>
+    <p>Everything you've built now comes together into one end-to-end FDE deployment. This is your portfolio centrepiece.</p>
+    <div class="capstone-items">
+      <div class="capstone-item">RAG chatbot answering questions from a real document set</div>
+      <div class="capstone-item">Agent layer that can search the web for missing context</div>
+      <div class="capstone-item">Evaluation report with hallucination test results</div>
+      <div class="capstone-item">AI opportunity canvas for the client use case</div>
+      <div class="capstone-item">AI risk assessment with red-team findings</div>
+      <div class="capstone-item">GitHub repo with README + architecture diagram</div>
+    </div>
+    <p style="margin-top: 1rem; color: #888780; font-size: 0.82rem;">When you go into a Forward Deployed Engineer interview, you demo this. You don't talk about what you learned — you show what you built and what it does in a real environment.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="module" style="margin-top: 0;">
+    <div class="module-header">
+      <div>
+        <div class="module-num">Tools you'll be hands-on with by the end</div>
+        <div class="module-title" style="font-size: 0.9rem; font-weight: 400; color: #5f5e5a; margin-top: 4px;">These all appear in the FDE curriculum. You won't just know what they are — you'll have used them.</div>
+      </div>
+    </div>
+    <div class="tools-grid">
+      <span class="tool-tag">Python</span>
+      <span class="tool-tag">OpenAI API</span>
+      <span class="tool-tag">Claude API</span>
+      <span class="tool-tag">LangChain</span>
+      <span class="tool-tag">ChromaDB</span>
+      <span class="tool-tag">Pinecone</span>
+      <span class="tool-tag">LlamaIndex</span>
+      <span class="tool-tag">CrewAI</span>
+      <span class="tool-tag">LangSmith</span>
+      <span class="tool-tag">Tavily</span>
+      <span class="tool-tag">Streamlit</span>
+      <span class="tool-tag">GitHub</span>
+      <span class="tool-tag">VS Code</span>
+      <span class="tool-tag">Jupyter Notebooks</span>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top: 1.5rem; border-radius: 8px;">
+    <p><strong>How to use the mentor thread:</strong> Every time you finish a module's build, post what you built and what confused you. Every time you get an error, paste the exact error message. Every time a concept doesn't click, ask for a different explanation. The goal of this courseware is not to complete it — it's to build things that work and understand why they work.</p>
+  </div>
+
+</div>
+</body>
+</html>
